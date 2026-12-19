@@ -1,0 +1,102 @@
+8085 kit listing - enter the bytes from address 8000H, then run from 8000H
+Address  Bytes       Instruction
+8000H    C3 03 80    JMP MAIN
+8003H    31 FF 82    LXI SP, 82FFH
+8006H    CD 2A 80    CALL LOADDATA
+8009H    CD 58 80    CALL GEN
+800CH    CD 6C 80    CALL CHECK
+800FH    CD 8A 80    CALL REPORT
+8012H    CD AD 80    CALL DELAY
+8015H    CD AD 80    CALL DELAY
+8018H    CD AD 80    CALL DELAY
+801BH    3A 02 82    LDA 8202H
+801EH    EE 01       XRI 01H
+8020H    32 02 82    STA 8202H
+8023H    CD 6C 80    CALL CHECK
+8026H    CD 8A 80    CALL REPORT
+8029H    76          HLT 
+802AH    21 00 82    LXI H, 8200H
+802DH    36 5A       MVI M, 5AH
+802FH    23          INX H
+8030H    36 07       MVI M, 07H
+8032H    23          INX H
+8033H    36 00       MVI M, 00H
+8035H    23          INX H
+8036H    36 FF       MVI M, 0FFH
+8038H    23          INX H
+8039H    36 7F       MVI M, 7FH
+803BH    23          INX H
+803CH    36 3C       MVI M, 3CH
+803EH    23          INX H
+803FH    36 01       MVI M, 01H
+8041H    23          INX H
+8042H    36 A5       MVI M, 0A5H
+8044H    C9          RET 
+8045H    D5          PUSH D
+8046H    0E 08       MVI C, 08H
+8048H    16 00       MVI D, 00H
+804AH    0F          RRC 
+804BH    D2 4F 80    JNC PSKIP
+804EH    14          INR D
+804FH    0D          DCR C
+8050H    C2 4A 80    JNZ PLOOP
+8053H    7A          MOV A, D
+8054H    E6 01       ANI 01H
+8056H    D1          POP D
+8057H    C9          RET 
+8058H    21 00 82    LXI H, 8200H
+805BH    11 10 82    LXI D, 8210H
+805EH    06 08       MVI B, 08H
+8060H    7E          MOV A, M
+8061H    CD 45 80    CALL PARITY
+8064H    12          STAX D
+8065H    23          INX H
+8066H    13          INX D
+8067H    05          DCR B
+8068H    C2 60 80    JNZ GNEXT
+806BH    C9          RET 
+806CH    21 00 82    LXI H, 8200H
+806FH    11 10 82    LXI D, 8210H
+8072H    06 08       MVI B, 08H
+8074H    7E          MOV A, M
+8075H    CD 45 80    CALL PARITY
+8078H    4F          MOV C, A
+8079H    1A          LDAX D
+807AH    B9          CMP C
+807BH    C2 86 80    JNZ CBAD
+807EH    23          INX H
+807FH    13          INX D
+8080H    05          DCR B
+8081H    C2 74 80    JNZ CNEXT
+8084H    AF          XRA A
+8085H    C9          RET 
+8086H    3E 09       MVI A, 09H
+8088H    90          SUB B
+8089H    C9          RET 
+808AH    FE 00       CPI 00H
+808CH    CA A8 80    JZ ROK
+808FH    47          MOV B, A
+8090H    0E 05       MVI C, 05H
+8092H    3E FF       MVI A, 0FFH
+8094H    D3 01       OUT 01H
+8096H    CD AD 80    CALL DELAY
+8099H    3E 00       MVI A, 00H
+809BH    D3 01       OUT 01H
+809DH    CD AD 80    CALL DELAY
+80A0H    0D          DCR C
+80A1H    C2 92 80    JNZ FLASH
+80A4H    78          MOV A, B
+80A5H    D3 01       OUT 01H
+80A7H    C9          RET 
+80A8H    3E 80       MVI A, 80H
+80AAH    D3 01       OUT 01H
+80ACH    C9          RET 
+80ADH    11 00 60    LXI D, 6000H
+80B0H    1B          DCX D
+80B1H    7A          MOV A, D
+80B2H    B3          ORA E
+80B3H    C2 B0 80    JNZ DLOOP
+80B6H    C9          RET 
+
+Subroutine addresses: MAIN=8003H, LOADDATA=802AH, PARITY=8045H, PLOOP=804AH, PSKIP=804FH, GEN=8058H, GNEXT=8060H, CHECK=806CH, CNEXT=8074H, CBAD=8086H, REPORT=808AH, FLASH=8092H, ROK=80A8H, DELAY=80ADH, DLOOP=80B0H
+Code occupies 8000H-80B6H (183 bytes). Data uses 8200H-8217H.
